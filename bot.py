@@ -379,6 +379,8 @@ def _is_bot_check(err: object) -> bool:
 
 def _extract_info_only(url: str) -> dict:
     ydl_opts = _base_ydl_opts()
+    # Faqat nom/muallif/davomiylik kerak: format tanlash xatosi kartani buzmasin
+    ydl_opts["ignore_no_formats_error"] = True
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(url, download=False)
